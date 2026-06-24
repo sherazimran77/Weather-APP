@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>🌤️ Weather App</h1>
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name...">
+      <button onclick="searchCity()">Search</button>
+    </div>
+
+    <div class="city-buttons">
+      <button onclick="getWeather(31.5497, 74.3436, 'Lahore', 'Pakistan')">Lahore</button>
+      <button onclick="getWeather(24.8607, 67.0011, 'Karachi', 'Pakistan')">Karachi</button>
+      <button onclick="getWeather(48.8566, 2.3522, 'Paris', 'France')">Paris</button>
+      <button onclick="getWeather(41.0082, 28.9784, 'Istanbul', 'Turkey')">Istanbul</button>
+      <button onclick="getWeather(51.5072, -0.1276, 'London', 'UK')">London</button>
+    </div>
+
+    <p id="loading" class="hidden">Loading weather...</p>
+
+    <div class="weather-card hidden" id="weatherCard">
+      <h2 id="cityName">City Name</h2>
+      <p id="countryName">Country</p>
+
+      <div class="main-weather">
+        <span id="weatherIcon" class="icon">☀️</span>
+        <span id="temperature" class="temp">--°C</span>
+      </div>
+
+      <p id="description">Weather description</p>
+      <p id="feelsLike">Feels like --°C</p>
+
+      <div class="details">
+        <div class="detail-box">
+          <p>Humidity</p>
+          <h3 id="humidity">--%</h3>
+        </div>
+        <div class="detail-box">
+          <p>Wind Speed</p>
+          <h3 id="windSpeed">-- km/h</h3>
+        </div>
+        <div class="detail-box">
+          <p>Pressure</p>
+          <h3 id="pressure">-- hPa</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="forecast hidden" id="forecast">
+      <h3>5 Day Forecast</h3>
+      <div class="forecast-list" id="forecastList"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
